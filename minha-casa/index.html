@@ -73,7 +73,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 <main class="wrap">
   <div class="ownerbar" id="ownerbar">
     <p>Você está logado como dono da lista. Só você vê estes controles.</p>
-    <div><button class="btn red" id="addBtn">+ Adicionar item</button><button class="btn ghost" id="headBtn">Capa, título e cor</button></div>
+    <div><button class="btn red" id="addBtn">+ Adicionar item</button><button class="btn ghost" id="headBtn">Capa, título e cor</button><button class="btn ghost" id="logoutBtn">Sair</button></div>
   </div>
   <p class="help" id="help"></p>
   <div class="filters">
@@ -194,11 +194,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 </div>
 <style>
 .foot{max-width:1000px;margin:0 auto;padding:0 max(5vw,16px) 40px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--mute);font-size:14px}
-.foot button{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;min-height:44px;padding:0}
 .setup{max-width:640px;margin:32px auto;padding:20px;border:2px dashed var(--line);border-radius:14px}
 .setup code{background:var(--card);padding:1px 6px;border-radius:6px}
 </style>
-<footer class="foot"><span>Lista de presentes da casa nova</span><button id="authBtn" type="button" hidden>Entrar como dono</button></footer>
+<footer class="foot"><span>Lista de presentes da casa nova</span></footer>
 <div class="toast" id="toast" role="status"><span id="tmsg"></span><button id="tbtn" hidden>Desfazer</button></div>
 
 <script type="module" src="app.js"></script>

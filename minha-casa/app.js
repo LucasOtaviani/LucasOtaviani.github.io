@@ -1,5 +1,5 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
-import { getAuth, onAuthStateChanged, signInAnonymously, signInWithPopup, GoogleAuthProvider, signOut } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
+import { getAuth, onAuthStateChanged, signInAnonymously, signOut } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 import { getFirestore, collection, doc, onSnapshot, getDoc, setDoc, updateDoc, deleteDoc } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 import { firebaseConfig, ownerEmail } from './firebase-config.js';
 
@@ -295,12 +295,7 @@ function bind() {
     else if (d.free) freeItem(d.free);
     else if (d.oreserve) ownerReserve(d.oreserve);
   });
-  $('#authBtn').onclick = async () => {
-    try {
-      if (owner) { await signOut(auth); await signInAnonymously(auth) }
-      else await signInWithPopup(auth, new GoogleAuthProvider());
-    } catch (e) { if (e?.code !== 'auth/popup-closed-by-user' && e?.code !== 'auth/cancelled-popup-request') toast('Não deu para entrar. Tente de novo.') }
-  };
+  $('#logoutBtn').onclick = async () => { try { await signOut(auth) } catch { toast('Não deu para sair. Tente de novo.') } };
 }
 
 function showSetup() {
@@ -330,9 +325,7 @@ function start() {
     me = u.uid;
     owner = !u.isAnonymous && !!u.email && u.email.toLowerCase() === String(ownerEmail).toLowerCase();
     canWrite = !owner;
-    if (!u.isAnonymous && !owner) toast('Esta conta não é a dona da lista.');
     $('#ownerbar').classList.toggle('on', owner);
-    $('#authBtn').hidden = false; $('#authBtn').textContent = owner ? 'Sair' : 'Entrar como dono';
     setHelp(); render();
   });
 }

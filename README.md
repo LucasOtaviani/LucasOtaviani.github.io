@@ -39,7 +39,9 @@ O site fica em https://lucasotaviani.github.io/minha-casa/ (a publicação pode 
 
 ### 5. Primeiro acesso
 
-Abra o site, clique em **Entrar como dono** no rodapé e entre com a conta Google do `ownerEmail`. Os botões de adicionar item e de aparência aparecem no topo da lista.
+Abra https://lucasotaviani.github.io/minha-casa/login/ e entre com a conta Google do `ownerEmail`. Você volta para a lista com os botões de adicionar item, aparência e sair no topo.
+
+A página de login não tem link no site, mas o endereço não é segredo (este repositório é público). Quem protege a lista são as regras do Firestore: qualquer outra conta é recusada.
 
 ## Como funciona
 
@@ -53,6 +55,7 @@ Abra o site, clique em **Entrar como dono** no rodapé e entre com a conta Googl
 | Arquivo | Conteúdo |
 | --- | --- |
 | `minha-casa/index.html` | Estrutura e estilos da página |
+| `minha-casa/login/index.html` | Login do dono (sem link no site) |
 | `minha-casa/app.js` | Lógica da lista, login e acesso ao Firestore |
 | `minha-casa/firebase-config.js` | Configuração do projeto Firebase e e-mail do dono |
 | `firestore.rules` | Regras de segurança do banco (colar no console) |

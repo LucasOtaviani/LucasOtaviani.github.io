@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Entrar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--theme:#c99a62;--bg:light-dark(color-mix(in oklab,var(--theme) 10%,#fff),color-mix(in oklab,var(--theme) 12%,#0d0b09));--card:light-dark(#fff,color-mix(in oklab,var(--theme) 18%,#15120f));--ink:light-dark(#1d1712,#f7f2eb);--mute:light-dark(#6b6157,#bdb2a5);--line:light-dark(color-mix(in oklab,var(--theme) 30%,#fff),color-mix(in oklab,var(--theme) 32%,#1b1713))}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:24px;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif}
+.card{width:min(400px,100%);background:var(--card);border:2px solid var(--line);border-top:10px solid var(--theme);border-radius:16px;padding:28px}
+h1{margin:0 0 6px;font-size:28px;font-weight:800;line-height:1.1}
+p{margin:0 0 20px;color:var(--mute)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:var(--card);font:inherit;font-weight:700;cursor:pointer;text-decoration:none;margin-top:10px}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:focus-visible{outline:3px solid #1b3a8f;outline-offset:2px}
+.btn[disabled]{opacity:.6;cursor:wait}
+.err{color:#c62828;font-weight:500;margin:14px 0 0}
+</style>
+</head>
+<body>
+<main class="card">
+  <h1 id="t">Entrar</h1>
+  <p id="m">Acesso para gerenciar a lista.</p>
+  <button class="btn" id="go" type="button" hidden>Entrar com Google</button>
+  <a class="btn" id="back" href="../" hidden>Ir para a lista</a>
+  <button class="btn ghost" id="out" type="button" hidden>Sair</button>
+  <p class="err" id="e" role="alert" hidden></p>
+</main>
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
+import { getAuth, onAuthStateChanged, signInWithPopup, GoogleAuthProvider, signOut } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
+import { firebaseConfig, ownerEmail } from '../firebase-config.js';
+
+const $ = s => document.querySelector(s);
+const auth = getAuth(initializeApp(firebaseConfig));
+const isOwner = u => !!u && !u.isAnonymous && !!u.email && u.email.toLowerCase() === String(ownerEmail).toLowerCase();
+const fail = msg => { $('#e').textContent = msg; $('#e').hidden = !msg };
+
+function show(u) {
+  const ok = isOwner(u);
+  $('#t').textContent = ok ? 'Você está logado' : 'Entrar';
+  $('#m').textContent = ok ? u.email : 'Acesso para gerenciar a lista.';
+  $('#go').hidden = ok; $('#back').hidden = !ok; $('#out').hidden = !ok;
+}
+
+$('#go').onclick = async () => {
+  fail(''); $('#go').disabled = true;
+  try {
+    const { user } = await signInWithPopup(auth, new GoogleAuthProvider());
+    if (isOwner(user)) location.href = '../';
+    else { await signOut(auth); fail('Esta conta não tem acesso.') }
+  } catch (e) {
+    if (e?.code !== 'auth/popup-closed-by-user' && e?.code !== 'auth/cancelled-popup-request') fail('Não deu para entrar. Tente de novo.');
+  } finally { $('#go').disabled = false }
+};
+$('#out').onclick = async () => { await signOut(auth).catch(() => { }); show(null) };
+
+onAuthStateChanged(auth, show);
+</script>
+</body>
+</html>
