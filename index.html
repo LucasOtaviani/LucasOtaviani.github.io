@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lista Casa Nova</title>
+<meta name="description" content="Lista de presentes da casa nova">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--theme:#c99a62;--on:#1d1712;--bg:light-dark(color-mix(in oklab,var(--theme) 10%,#fff),color-mix(in oklab,var(--theme) 12%,#0d0b09));--card:light-dark(color-mix(in oklab,var(--theme) 3%,#fff),color-mix(in oklab,var(--theme) 18%,#15120f));--line:light-dark(color-mix(in oklab,var(--theme) 30%,#fff),color-mix(in oklab,var(--theme) 32%,#1b1713));--ink:light-dark(color-mix(in oklab,var(--theme) 22%,#120f0c),color-mix(in oklab,var(--theme) 10%,#f7f2eb));--mute:light-dark(color-mix(in oklab,var(--theme) 35%,#544c44),color-mix(in oklab,var(--theme) 30%,#bdb2a5));--accent:light-dark(color-mix(in oklab,var(--theme) 75%,#000),color-mix(in oklab,var(--theme) 70%,#fff));--blue:light-dark(#1b3a8f,#8fa8ff);--ok:light-dark(#2f7a4f,#7fd1a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--ink)}.btn.red{background:var(--theme);border-color:var(--theme);color:var(--on)}
+.btn.sm{min-height:38px;padding:0 12px;font-size:14px}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.chip:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.band{background:var(--theme) center/cover no-repeat;padding:clamp(28px,4vw,56px) max(5vw,16px) clamp(24px,3vw,40px);position:relative;overflow:hidden;color:var(--on)}
+.band.cover{min-height:clamp(260px,38vw,420px);display:flex;align-items:flex-end;color:#fff}
+.band.cover .hwrap{width:100%}.band.cover .boxes{display:none}.band.cover h1,.band.cover .msg{text-shadow:0 2px 12px rgba(0,0,0,.45)}
+.band::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.28) 0 60px,transparent 60px 74px)}
+.hwrap{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.band h1{font-size:clamp(34px,6vw,52px);font-weight:800}
+.band .msg{margin:10px 0 0;max-width:60ch;font-size:17px;white-space:pre-line;opacity:.92}
+.counts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.counts span{background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:500;white-space:nowrap}
+.counts b{font-weight:800}
+.boxes{width:170px;height:140px}
+@media(max-width:600px){.hwrap{grid-template-columns:1fr}.boxes{display:none}}
+</style>
+<header class="band" id="band">
+  <div class="hwrap">
+    <div>
+      <h1 id="title">Minha casa nova</h1>
+      <p class="msg" id="msg">Carregando a lista…</p>
+      <div class="counts" id="counts"></div>
+    </div>
+    <svg class="boxes" viewBox="0 0 170 140" aria-hidden="true">
+      <g stroke="#1d1712" stroke-width="2.5" stroke-linejoin="round">
+        <rect x="10" y="62" width="88" height="70" rx="3" fill="#e2b47a"/><rect x="10" y="62" width="88" height="14" fill="#d4a165"/>
+        <rect x="47" y="62" width="14" height="70" fill="#ff4d2e"/>
+        <rect x="92" y="78" width="68" height="54" rx="3" fill="#d9a86d"/><rect x="120" y="78" width="12" height="54" fill="#ff4d2e"/>
+        <rect x="30" y="14" width="64" height="48" rx="3" fill="#ebc28c"/><rect x="56" y="14" width="12" height="48" fill="#ff4d2e"/>
+        <path d="M112 50l22-20 22 20v28h-44z" fill="#fffdf9"/><rect x="128" y="60" width="12" height="18" fill="#1b3a8f"/>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<style>
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(5vw,16px)}
+.ownerbar{display:none;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:20px 0 0;padding:14px 16px;border:2px dashed var(--accent);border-radius:12px}
+.ownerbar.on{display:flex}.ownerbar p{margin:0;color:var(--mute);font-size:15px}.ownerbar div{display:flex;flex-wrap:wrap;gap:8px}
+.help{margin:20px 0 0;color:var(--mute);font-size:15px}
+.filters{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 0 10px;border-bottom:1px solid var(--line);margin-top:8px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.chip{flex:none;min-height:38px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);cursor:pointer;font-weight:500;font-size:14px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--theme);color:var(--on);border-color:var(--theme)}
+.frow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
+.frow input[type=search]{flex:1 1 220px;min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);font-size:16px}
+.frow label{display:flex;align-items:center;gap:8px;font-size:15px;cursor:pointer;min-height:44px}
+.frow input[type=checkbox]{width:20px;height:20px;accent-color:var(--theme)}
+</style>
+<main class="wrap">
+  <div class="ownerbar" id="ownerbar">
+    <p>Você está logado como dono da lista. Só você vê estes controles.</p>
+    <div><button class="btn red" id="addBtn">+ Adicionar item</button><button class="btn ghost" id="headBtn">Capa, título e cor</button></div>
+  </div>
+  <p class="help" id="help"></p>
+  <div class="filters">
+    <div class="chips" id="chips" role="toolbar" aria-label="Filtrar por cômodo"></div>
+    <div class="frow">
+      <input type="search" id="q" placeholder="Buscar item…" aria-label="Buscar item">
+      <label><input type="checkbox" id="free"> Só o que ainda falta</label>
+    </div>
+  </div>
+
+<style>
+.list{list-style:none;margin:18px 0 60px;padding:0;display:grid;gap:12px}
+.row{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px;position:relative}
+.row.prio{border-color:var(--theme)}
+.thumb{width:84px;height:84px;border-radius:10px;object-fit:cover;background:var(--line);display:block}
+.thumb.ph{display:grid;place-items:center;color:var(--mute)}.thumb.ph svg{width:36px;height:36px}
+.s-reservado .thumb,.s-tenho .thumb{opacity:.6}
+.tag{writing-mode:vertical-rl;transform:rotate(180deg);background:var(--c);color:var(--ct);font-size:12px;font-weight:700;border-radius:6px;padding:10px 4px;align-self:stretch;text-align:center;white-space:nowrap}
+.row h3{font-size:18px;font-weight:700;overflow-wrap:anywhere}
+.row .meta{margin:4px 0 0;color:var(--mute);font-size:14px}.row .meta b{color:var(--ink);font-weight:700;white-space:nowrap}
+.row .note,.row .by{margin:6px 0 0;font-size:14px}.row .by{color:var(--blue);font-weight:500}
+.pflag{display:inline-block;margin-left:8px;font-size:12px;font-weight:700;background:var(--theme);color:var(--on);border-radius:999px;padding:1px 8px;white-space:nowrap;vertical-align:middle}
+.act{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;align-items:center}
+.ic{width:44px;height:44px;display:inline-grid;place-items:center;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;padding:0;text-decoration:none}
+.ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic:hover{border-color:var(--ink)}.ic.main{background:var(--theme);border-color:var(--theme);color:var(--on)}
+.ic.on{background:var(--blue);border-color:var(--blue);color:#fff}.ic.danger:hover{border-color:#d33;color:#d33}
+.ic:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.stamp{border:2.5px solid currentColor;border-radius:8px;padding:2px 10px;font-weight:800;font-size:14px;transform:rotate(-4deg);white-space:nowrap}
+.s-reservado .stamp{color:var(--blue)}.s-tenho .stamp{color:var(--ok)}
+.s-reservado h3,.s-tenho h3{opacity:.65}
+.empty{text-align:center;padding:48px 16px;color:var(--mute);border:2px dashed var(--line);border-radius:14px;margin:18px 0 60px}
+.empty h2{color:var(--ink);font-size:24px;margin-bottom:6px}
+@media(max-width:640px){.row{grid-template-columns:auto auto minmax(0,1fr)}.thumb{width:64px;height:64px}.act{grid-column:1/-1;justify-content:flex-start}}
+</style>
+  <ul class="list" id="list"></ul>
+  <div class="empty" id="empty" hidden></div>
+</main>
+
+<style>
+.ov{position:fixed;inset:0;z-index:20;background:rgba(20,15,10,.55);display:none;align-items:flex-start;justify-content:center;padding:max(4vh,16px) 16px;overflow-y:auto}
+.ov.on{display:flex}
+.dlg{width:min(560px,100%);background:var(--bg);border-radius:16px;padding:22px;border-top:10px solid var(--theme)}
+.dlg h2{font-size:24px;margin-bottom:14px}
+.fld{display:grid;gap:6px;margin-bottom:14px}.fld span{font-weight:700;font-size:14px}
+.fld input,.fld select,.fld textarea{min-height:44px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);font-size:16px;width:100%}
+.fld small{color:var(--mute);font-size:13px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:480px){.two{grid-template-columns:1fr}}
+.chk{display:flex;gap:8px;align-items:center;min-height:44px;margin-bottom:10px;cursor:pointer}.chk input{width:20px;height:20px;accent-color:var(--theme)}
+.up{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.up .pv{width:96px;height:72px;border-radius:10px;object-fit:cover;background:var(--line);border:2px dashed var(--line)}
+.up.wide{flex-direction:column;align-items:stretch}.up.wide>div.btns{display:flex;gap:8px;flex-wrap:wrap}
+.frame{width:100%;aspect-ratio:var(--ar,3/1);border-radius:10px;background:#000 no-repeat;background-size:cover;cursor:grab;touch-action:none;position:relative;overflow:hidden;user-select:none}
+.frame:active{cursor:grabbing}.frame::after{content:'Arraste para reposicionar';position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:2px 8px;border-radius:999px;pointer-events:none}
+.pos{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:center;font-size:14px}.pos input{width:100%;accent-color:var(--theme);min-height:32px}
+.up input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+.up label.btn{cursor:pointer}
+.swatches{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sw{width:40px;height:40px;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 2px var(--line);cursor:pointer;padding:0}
+.sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.rc{display:flex;align-items:center;gap:8px;padding:6px 8px;border:2px solid var(--line);border-radius:10px;background:var(--card)}
+.rc input{width:36px;height:36px;border:0;padding:0;background:none;cursor:pointer;flex:none}
+.rc span{flex:1;font-size:14px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rc button{flex:none;width:32px;height:32px;border:0;background:none;color:var(--mute);cursor:pointer;border-radius:8px;font-size:18px;line-height:1}
+.rc button:hover{color:var(--ink)}.rc button[hidden]{display:none}
+.swatches input[type=color]{width:44px;height:44px;border:0;padding:0;background:none;cursor:pointer}
+.dact{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:6px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:30;background:var(--ink);color:var(--bg);padding:10px 12px 10px 16px;border-radius:12px;display:none;gap:12px;align-items:center;max-width:calc(100% - 32px)}
+.toast.on{display:flex}.toast button{background:none;border:0;color:var(--theme);font-weight:800;filter:brightness(1.4);cursor:pointer;min-height:36px}
+</style>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="dlgT">
+  <form class="dlg" id="form" novalidate>
+    <h2 id="dlgT">Adicionar item</h2>
+    <div id="itemFields">
+      <label class="fld"><span>Link do produto</span><input id="fUrl" type="url" inputmode="url" placeholder="https://www.amazon.com.br/..." autocomplete="off"><small id="fUrlHint">Cole o link da Amazon, Mercado Livre, Magalu ou outra loja. Eu preencho o nome e a loja.</small></label>
+      <label class="fld"><span>Nome do item</span><input id="fName" required maxlength="140"></label>
+      <div class="fld"><span>Imagem do produto</span>
+        <input id="fImgUrl" type="url" inputmode="url" placeholder="https://… (endereço da imagem)" autocomplete="off">
+        <div class="up"><img class="pv" id="fImgPv" alt="" hidden><label class="btn ghost sm" for="fImg">Enviar arquivo</label><input type="file" id="fImg" accept="image/png,image/jpeg,image/webp,image/gif"><button type="button" class="btn ghost sm" id="fImgDel" hidden>Remover</button></div>
+        <small id="fImgHint">Na loja, clique com o botão direito na foto → "Copiar endereço da imagem" e cole acima. Ou envie um arquivo.</small>
+      </div>
+      <div class="two">
+        <label class="fld"><span>Preço aproximado</span><input id="fPrice" inputmode="decimal" placeholder="R$ 199,90"></label>
+        <label class="fld"><span>Cômodo</span><select id="fRoom"></select></label>
+      </div>
+      <label class="fld"><span>Observação</span><textarea id="fNote" rows="2" maxlength="300" placeholder="Cor, voltagem, tamanho…"></textarea></label>
+      <label class="chk"><input type="checkbox" id="fPrio"> Prioridade (preciso logo)</label>
+      <div class="two">
+        <label class="fld"><span>Situação</span><select id="fStatus"><option value="livre">Disponível</option><option value="reservado">Reservado</option><option value="tenho">Já tenho</option></select></label>
+        <label class="fld"><span>Reservado por</span><input id="fBy" maxlength="80" placeholder="Opcional"></label>
+      </div>
+    </div>
+    <div id="headFields" hidden>
+      <label class="fld"><span>Título</span><input id="hTitle" maxlength="80"></label>
+      <label class="fld"><span>Mensagem para quem visitar</span><textarea id="hMsg" rows="4" maxlength="600"></textarea></label>
+      <div class="fld"><span>Imagem de capa</span>
+        <div class="up wide"><div class="frame" id="hCoverPv" role="img" aria-label="Prévia da capa" hidden></div><div class="pos" id="hPos" hidden><span>Vertical</span><input type="range" id="hY" min="0" max="100" aria-label="Posição vertical da capa"><span>Horizontal</span><input type="range" id="hX" min="0" max="100" aria-label="Posição horizontal da capa"></div><div class="btns"><label class="btn ghost sm" for="hCover">Enviar imagem</label><input type="file" id="hCover" accept="image/png,image/jpeg,image/webp,image/gif"><button type="button" class="btn ghost sm" id="hCoverDel" hidden>Remover capa</button></div></div>
+        <small id="hCoverHint">Foto da casa, da fachada ou da chave. Formato horizontal fica melhor.</small>
+      </div>
+      <label class="fld"><span>Ou endereço da imagem</span><input id="hCoverUrl" type="url" inputmode="url" placeholder="https://…" autocomplete="off"></label>
+      <div class="fld"><span>Cor do tema</span>
+        <div class="swatches" id="hSw"></div>
+        <small>Muda o site inteiro: fundo, cards, botões e etiquetas de prioridade.</small>
+      </div>
+      <div class="fld"><span>Cores dos cômodos</span>
+        <div class="rooms" id="hRooms"></div>
+        <small>Sem cor escolhida, o cômodo usa um tom derivado do tema.</small>
+      </div>
+    </div>
+    <div id="claimFields" hidden>
+      <p style="margin:0 0 14px">Que bom! Deixe seu nome para eu saber quem vai dar este presente.</p>
+      <label class="fld"><span>Seu nome</span><input id="cName" maxlength="60" autocomplete="name" placeholder="Opcional"></label>
+    </div>
+    <div class="dact"><button type="button" class="btn ghost" id="cancel">Cancelar</button><button class="btn red" id="save">Salvar</button></div>
+  </form>
+</div>
+<style>
+.foot{max-width:1000px;margin:0 auto;padding:0 max(5vw,16px) 40px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--mute);font-size:14px}
+.foot button{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;min-height:44px;padding:0}
+.setup{max-width:640px;margin:32px auto;padding:20px;border:2px dashed var(--line);border-radius:14px}
+.setup code{background:var(--card);padding:1px 6px;border-radius:6px}
+</style>
+<footer class="foot"><span>Lista de presentes da casa nova</span><button id="authBtn" type="button" hidden>Entrar como dono</button></footer>
+<div class="toast" id="toast" role="status"><span id="tmsg"></span><button id="tbtn" hidden>Desfazer</button></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

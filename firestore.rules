@@ -1,0 +1,39 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner() {
+      return request.auth != null
+        && request.auth.token.email == 'seu-email@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    function validClaim() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['ids', 'name'])
+        && d.ids is list && d.ids.size() <= 20
+        && (!('name' in d) || (d.name is string && d.name.size() <= 60));
+    }
+
+    match /meta/{docId} {
+      allow read: if true;
+      allow write: if isOwner();
+    }
+
+    match /items/{itemId} {
+      allow read: if true;
+      allow write: if isOwner();
+    }
+
+    match /images/{imageId} {
+      allow read: if true;
+      allow create, update: if isOwner() && request.resource.data.data is string && request.resource.data.data.size() < 1000000;
+      allow delete: if isOwner();
+    }
+
+    match /claims/{uid} {
+      allow read: if true;
+      allow create, update: if isOwner() || (request.auth != null && request.auth.uid == uid && validClaim());
+      allow delete: if isOwner() || (request.auth != null && request.auth.uid == uid);
+    }
+  }
+}
