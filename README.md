@@ -8,7 +8,7 @@ Site estático (GitHub Pages) com dados no Firebase. Qualquer pessoa abre o link
 
 1. Acesse https://console.firebase.google.com e crie um projeto (o Google Analytics pode ficar desligado).
 2. Na página inicial do projeto, clique no ícone **Web** (`</>`) para registrar um app. Não precisa marcar Firebase Hosting.
-3. Copie o objeto `firebaseConfig` que aparece e cole no arquivo [`firebase-config.js`](firebase-config.js), no lugar dos valores de exemplo.
+3. Copie o objeto `firebaseConfig` que aparece e cole no arquivo [`minha-casa/firebase-config.js`](minha-casa/firebase-config.js), no lugar dos valores de exemplo.
 4. No mesmo arquivo, troque `ownerEmail` pelo e-mail da sua conta Google.
 
 Os valores do `firebaseConfig` não são segredo: eles só identificam o projeto. Quem garante que só você edita a lista são as regras do passo 3.
@@ -35,7 +35,7 @@ Em **Settings → Pages** do repositório:
 - **Source:** Deploy from a branch
 - **Branch:** `main`, pasta `/ (root)`
 
-O site fica em https://lucasotaviani.github.io (a publicação pode levar alguns minutos).
+O site fica em https://lucasotaviani.github.io/minha-casa/ (a publicação pode levar alguns minutos).
 
 ### 5. Primeiro acesso
 
@@ -52,7 +52,8 @@ Abra o site, clique em **Entrar como dono** no rodapé e entre com a conta Googl
 
 | Arquivo | Conteúdo |
 | --- | --- |
-| `index.html` | Estrutura e estilos da página |
-| `app.js` | Lógica da lista, login e acesso ao Firestore |
-| `firebase-config.js` | Configuração do projeto Firebase e e-mail do dono |
+| `index.html` | Redireciona a raiz do site para `/minha-casa/` |
+| `minha-casa/index.html` | Estrutura e estilos da página |
+| `minha-casa/app.js` | Lógica da lista, login e acesso ao Firestore |
+| `minha-casa/firebase-config.js` | Configuração do projeto Firebase e e-mail do dono |
 | `firestore.rules` | Regras de segurança do banco (colar no console) |
