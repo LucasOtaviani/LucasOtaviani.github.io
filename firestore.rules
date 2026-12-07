@@ -3,7 +3,7 @@ service cloud.firestore {
   match /databases/{database}/documents {
     function isOwner() {
       return request.auth != null
-        && request.auth.token.email == 'seu-email@gmail.com'
+        && request.auth.token.email == 'lucas.otaviani@gmail.com'
         && request.auth.token.email_verified == true;
     }
 
