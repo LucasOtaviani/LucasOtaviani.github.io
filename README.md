@@ -52,7 +52,6 @@ Abra o site, clique em **Entrar como dono** no rodapé e entre com a conta Googl
 
 | Arquivo | Conteúdo |
 | --- | --- |
-| `index.html` | Redireciona a raiz do site para `/minha-casa/` |
 | `minha-casa/index.html` | Estrutura e estilos da página |
 | `minha-casa/app.js` | Lógica da lista, login e acesso ao Firestore |
 | `minha-casa/firebase-config.js` | Configuração do projeto Firebase e e-mail do dono |
